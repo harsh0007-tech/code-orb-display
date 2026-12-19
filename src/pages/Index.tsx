@@ -1,3 +1,4 @@
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import MobileNav from "@/components/MobileNav";
 import Hero from "@/components/Hero";
@@ -5,18 +6,24 @@ import About from "@/components/About";
 import TechStack from "@/components/TechStack";
 import Projects from "@/components/Projects";
 import Education from "@/components/Education";
-import BackgroundOrbs from "@/components/BackgroundOrbs";
-import FloatingCrystals from "@/components/FloatingCrystals";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, LogOut, LogIn } from "lucide-react";
 
+const Portfolio3DScene = lazy(() => import("@/components/Portfolio3DScene"));
+
 const Index = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [sceneReady, setSceneReady] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSceneReady(true), 300);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -35,18 +42,20 @@ const Index = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-background">
+    <div className="relative isolate min-h-screen bg-background">
+      {sceneReady && (
+        <Suspense fallback={null}>
+          <Portfolio3DScene />
+        </Suspense>
+      )}
       {/* Animated grid background */}
-      <div className="fixed inset-0 pointer-events-none -z-5 opacity-[0.04]"
+      <div className="fixed inset-0 pointer-events-none z-[1] opacity-[0.035]"
         style={{
           backgroundImage: `linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)`,
           backgroundSize: '60px 60px',
           animation: 'gridMove 20s linear infinite',
         }}
       />
-      <BackgroundOrbs />
-      <FloatingCrystals />
-      
       {/* User buttons - top right */}
       <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
         <Button
@@ -81,8 +90,10 @@ const Index = () => {
         )}
       </div>
       
-      <MobileNav />
-      <main>
+      <div className="relative z-10">
+        <MobileNav />
+      </div>
+      <main className="relative z-10">
         <Hero />
         <Projects />
         <About />

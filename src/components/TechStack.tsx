@@ -1,3 +1,5 @@
+import { handlePointerTiltMove, resetPointerTilt } from "@/lib/pointerTilt";
+
 const TechStack = () => {
   const technologies = [
     { name: "React", icon: "⚛️" },
@@ -22,8 +24,10 @@ const TechStack = () => {
           {technologies.map((tech, index) => (
             <div
               key={tech.name}
-              className="glass rounded-xl p-4 hover:glass-strong hover-glow-primary transition-all duration-300 transform hover:scale-105 fade-in-up cursor-pointer group"
+              className="interactive-tilt glass rounded-xl p-4 hover:glass-strong hover-glow-primary transition-all duration-300 fade-in-up cursor-pointer group"
               style={{ animationDelay: `${index * 0.05}s` }}
+              onPointerMove={handlePointerTiltMove}
+              onPointerLeave={resetPointerTilt}
             >
               <div className="text-center">
                 <div className="text-3xl mb-2 group-hover:scale-110 transition-transform">

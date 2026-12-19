@@ -153,6 +153,39 @@ All colors MUST be HSL.
     animation: fadeInUp 0.8s ease-out forwards;
   }
 
+  /* Soft depth for cards without tying up rendering resources between hovers. */
+  .interactive-tilt {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    transform-style: preserve-3d;
+    transition: transform 240ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .interactive-tilt:hover {
+      transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(8px) scale(1.015);
+    }
+  }
+
+  .hero-portrait-float {
+    animation: portraitFloat 7s ease-in-out infinite;
+  }
+
+  @keyframes portraitFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-portrait-float {
+      animation: none;
+    }
+
+    .interactive-tilt {
+      transition: none;
+    }
+  }
+
   /* Typing effect */
   @keyframes typing {
     from {

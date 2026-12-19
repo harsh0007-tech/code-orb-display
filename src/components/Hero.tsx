@@ -30,18 +30,10 @@ const Hero = () => {
               : "opacity-0 translate-y-10 md:-translate-x-10"
           }`}
         >
-          <div className="relative w-64 h-64 md:w-80 md:h-80">
-            <div className="absolute inset-0 rounded-full border border-primary/20 animate-[spin_20s_linear_infinite]">
-              <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_hsl(var(--primary))]" />
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2 h-2 rounded-full bg-primary/60 shadow-[0_0_6px_hsl(var(--primary)/0.6)]" />
-            </div>
-            <div className="absolute inset-[-16px] rounded-full border border-secondary/15 animate-[spin_28s_linear_infinite_reverse]">
-              <span className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_hsl(var(--secondary))]" />
-              <span className="absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-secondary/50 shadow-[0_0_6px_hsl(var(--secondary)/0.5)]" />
-            </div>
-            <div className="absolute inset-[-32px] rounded-full border border-primary/10 animate-[spin_35s_linear_infinite]">
-              <span className="absolute bottom-0 right-1/4 translate-y-1/2 w-1.5 h-1.5 rounded-full bg-primary/40 shadow-[0_0_4px_hsl(var(--primary)/0.4)]" />
-            </div>
+          <div
+            id="hero-portrait-frame"
+            className="hero-portrait-float relative w-64 h-64 md:w-80 md:h-80"
+          >
             <div className="absolute inset-4 rounded-full bg-primary/10 blur-2xl animate-pulse" />
             <div className="absolute inset-6 rounded-full overflow-hidden border-2 border-primary/40 shadow-[0_0_30px_hsl(var(--primary)/0.25)]">
               <img

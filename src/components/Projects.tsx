@@ -129,8 +129,10 @@ const Projects = () => {
             return (
               <div
                 key={project.id}
-                className="glass rounded-xl overflow-hidden hover:glass-strong transition-all duration-300 transform hover:scale-[1.03] fade-in-up group"
+                className="interactive-tilt glass rounded-xl overflow-hidden hover:glass-strong transition-all duration-300 fade-in-up group"
                 style={{ animationDelay: `${index * 0.08}s` }}
+                onPointerMove={handlePointerTiltMove}
+                onPointerLeave={resetPointerTilt}
               >
                 {images.length > 0 && (
                   <div

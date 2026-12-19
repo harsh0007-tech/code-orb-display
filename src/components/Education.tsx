@@ -1,4 +1,5 @@
 import { GraduationCap } from "lucide-react";
+import { handlePointerTiltMove, resetPointerTilt } from "@/lib/pointerTilt";
 
 const Education = () => {
   const subjects = [
@@ -19,7 +20,11 @@ const Education = () => {
         </h2>
 
         <div className="max-w-2xl mx-auto fade-in-up">
-          <div className="glass rounded-xl p-6 flex gap-5 items-start hover:glass-strong transition-all duration-300">
+          <div
+            className="interactive-tilt glass rounded-xl p-6 flex gap-5 items-start hover:glass-strong transition-all duration-300"
+            onPointerMove={handlePointerTiltMove}
+            onPointerLeave={resetPointerTilt}
+          >
             <div className="shrink-0 p-2.5 rounded-lg bg-primary/10 border border-primary/20">
               <GraduationCap className="w-6 h-6 text-primary" />
             </div>
