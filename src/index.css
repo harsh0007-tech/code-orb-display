@@ -171,6 +171,71 @@ All colors MUST be HSL.
     animation: portraitFloat 7s ease-in-out infinite;
   }
 
+  .hero-orbits {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    perspective: 700px;
+    transform-style: preserve-3d;
+  }
+
+  .hero-orbit {
+    position: absolute;
+    inset: -2%;
+    border: 1px solid hsl(var(--primary) / 0.2);
+    border-radius: 50%;
+    transform-style: preserve-3d;
+  }
+
+  .hero-orbit::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: hsl(var(--primary));
+    box-shadow: 0 0 14px hsl(var(--primary) / 0.95);
+  }
+
+  .hero-orbit-one {
+    transform: rotateX(68deg) rotateZ(-14deg);
+    animation: orbitSpin 18s linear infinite;
+  }
+
+  .hero-orbit-two {
+    inset: -12%;
+    border-color: hsl(var(--secondary) / 0.17);
+    transform: rotateY(68deg) rotateZ(22deg);
+    animation: orbitSpin 24s linear infinite reverse;
+  }
+
+  .hero-orbit-two::after {
+    width: 7px;
+    height: 7px;
+    background: hsl(var(--secondary));
+    box-shadow: 0 0 12px hsl(var(--secondary) / 0.9);
+  }
+
+  .hero-orbit-three {
+    inset: -19%;
+    border-color: hsl(var(--primary) / 0.1);
+    transform: rotateX(72deg) rotateY(24deg);
+    animation: orbitSpin 32s linear infinite;
+  }
+
+  .hero-orbit-three::after {
+    width: 5px;
+    height: 5px;
+    opacity: 0.65;
+  }
+
+  @keyframes orbitSpin {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+  }
+
   @keyframes portraitFloat {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-5px); }
@@ -178,6 +243,10 @@ All colors MUST be HSL.
 
   @media (prefers-reduced-motion: reduce) {
     .hero-portrait-float {
+      animation: none;
+    }
+
+    .hero-orbit {
       animation: none;
     }
 

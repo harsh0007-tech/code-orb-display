@@ -24,8 +24,7 @@ const TechStack = () => {
           {technologies.map((tech, index) => (
             <div
               key={tech.name}
-              className="interactive-tilt glass rounded-xl p-4 hover:glass-strong hover-glow-primary transition-all duration-300 fade-in-up cursor-pointer group"
-              style={{ animationDelay: `${index * 0.05}s` }}
+              className="interactive-tilt glass rounded-xl p-4 hover:glass-strong hover-glow-primary transition-all duration-300 cursor-pointer group"
               onPointerMove={handlePointerTiltMove}
               onPointerLeave={resetPointerTilt}
             >

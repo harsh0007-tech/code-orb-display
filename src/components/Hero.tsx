@@ -34,6 +34,11 @@ const Hero = () => {
             id="hero-portrait-frame"
             className="hero-portrait-float relative w-64 h-64 md:w-80 md:h-80"
           >
+            <div className="hero-orbits" aria-hidden="true">
+              <span className="hero-orbit hero-orbit-one" />
+              <span className="hero-orbit hero-orbit-two" />
+              <span className="hero-orbit hero-orbit-three" />
+            </div>
             <div className="absolute inset-4 rounded-full bg-primary/10 blur-2xl animate-pulse" />
             <div className="absolute inset-6 rounded-full overflow-hidden border-2 border-primary/40 shadow-[0_0_30px_hsl(var(--primary)/0.25)]">
               <img

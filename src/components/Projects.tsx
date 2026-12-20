@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, FolderKanban } from "lucide-react";
+import { handlePointerTiltMove, resetPointerTilt } from "@/lib/pointerTilt";
 
 const SUPABASE_PROJECT_ID =
   import.meta.env.VITE_SUPABASE_PROJECT_ID || "tobjuupxhxryndweofsm";
@@ -129,8 +130,7 @@ const Projects = () => {
             return (
               <div
                 key={project.id}
-                className="interactive-tilt glass rounded-xl overflow-hidden hover:glass-strong transition-all duration-300 fade-in-up group"
-                style={{ animationDelay: `${index * 0.08}s` }}
+                className="interactive-tilt glass rounded-xl overflow-hidden hover:glass-strong transition-all duration-300 group"
                 onPointerMove={handlePointerTiltMove}
                 onPointerLeave={resetPointerTilt}
               >
