@@ -1,4 +1,3 @@
-import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import MobileNav from "@/components/MobileNav";
 import Hero from "@/components/Hero";
@@ -6,25 +5,17 @@ import About from "@/components/About";
 import TechStack from "@/components/TechStack";
 import Projects from "@/components/Projects";
 import Education from "@/components/Education";
+import BackgroundOrbs from "@/components/BackgroundOrbs";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, LogOut, LogIn } from "lucide-react";
 
-const Portfolio3DScene = lazy(() => import("@/components/Portfolio3DScene"));
-
 const Index = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const [sceneReady, setSceneReady] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setSceneReady(true), 300);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   const handleLogout = async () => {
     await supabase.auth.signOut();
     toast({
@@ -43,11 +34,7 @@ const Index = () => {
 
   return (
     <div className="relative isolate min-h-screen bg-background">
-      {sceneReady && (
-        <Suspense fallback={null}>
-          <Portfolio3DScene />
-        </Suspense>
-      )}
+      <BackgroundOrbs />
       {/* Animated grid background */}
       <div className="fixed inset-0 pointer-events-none z-[1] opacity-[0.035]"
         style={{

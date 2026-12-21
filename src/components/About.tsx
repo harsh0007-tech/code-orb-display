@@ -1,3 +1,5 @@
+import { handlePointerTiltMove, resetPointerTilt } from "@/lib/pointerTilt";
+
 const About = () => {
   return (
     <section id="about" className="py-16 px-6">
@@ -26,7 +28,11 @@ const About = () => {
           </div>
 
           <div className="fade-in-up">
-            <div className="glass rounded-xl p-5">
+            <div
+              className="interactive-tilt glass rounded-xl p-5"
+              onPointerMove={handlePointerTiltMove}
+              onPointerLeave={resetPointerTilt}
+            >
               <div className="font-mono text-xs">
                 <div className="flex items-center gap-2 mb-3 text-muted-foreground">
                   <div className="flex gap-1.5">

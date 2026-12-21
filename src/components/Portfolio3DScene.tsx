@@ -1,5 +1,5 @@
 import { Component, useEffect, useMemo, useRef, type ReactNode } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import type { Group, Points } from "three";
 
 const PARTICLE_COUNT = 76;
@@ -62,6 +62,10 @@ function SceneContents() {
   const particles = useRef<Points>(null);
   const positions = useMemo(makeParticlePositions, []);
   const pointer = useRef({ x: 0, y: 0 });
+  const { viewport } = useThree();
+  const size = Math.min(viewport.width, viewport.height);
+  const sideOffset = viewport.width * 0.34;
+  const verticalOffset = viewport.height * 0.3;
 
   useEffect(() => {
     const updatePointer = (event: PointerEvent) => {
@@ -89,9 +93,9 @@ function SceneContents() {
   return (
     <>
       <group ref={drift}>
-        <Crystal position={[-5.2, 1.7, -2]} size={0.78} color="#00d4ff" speed={0.1} />
-        <Crystal position={[5.3, -1.25, -3]} size={0.62} color="#ba5aed" speed={-0.08} />
-        <Crystal position={[1.2, 3.8, -5]} size={0.42} color="#65e9ff" speed={0.12} />
+        <Crystal position={[-sideOffset, verticalOffset, -2]} size={size * 0.11} color="#00d4ff" speed={0.1} />
+        <Crystal position={[sideOffset, -verticalOffset, -3]} size={size * 0.09} color="#ba5aed" speed={-0.08} />
+        <Crystal position={[sideOffset * 0.42, verticalOffset * 1.35, -4]} size={size * 0.065} color="#65e9ff" speed={0.12} />
       </group>
       <points ref={particles}>
         <bufferGeometry>

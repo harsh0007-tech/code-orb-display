@@ -48,7 +48,7 @@ const Hero = () => {
                 width="280"
                 height="280"
                 loading="eager"
-                fetchPriority="high"
+                fetchpriority="high"
               />
             </div>
           </div>
