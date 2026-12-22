@@ -62,19 +62,28 @@ function SceneContents() {
   const particles = useRef<Points>(null);
   const positions = useMemo(makeParticlePositions, []);
   const pointer = useRef({ x: 0, y: 0 });
-  const { viewport } = useThree();
+  const { viewport, invalidate } = useThree();
   const size = Math.min(viewport.width, viewport.height);
   const sideOffset = viewport.width * 0.34;
   const verticalOffset = viewport.height * 0.3;
 
   useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return;
+
+    const frameRequest = window.setInterval(() => {
+      if (!document.hidden) invalidate();
+    }, 1000 / 30);
     const updatePointer = (event: PointerEvent) => {
       pointer.current.x = (event.clientX / window.innerWidth - 0.5) * 2;
       pointer.current.y = (event.clientY / window.innerHeight - 0.5) * 2;
     };
     window.addEventListener("pointermove", updatePointer, { passive: true });
-    return () => window.removeEventListener("pointermove", updatePointer);
-  }, []);
+    return () => {
+      window.clearInterval(frameRequest);
+      window.removeEventListener("pointermove", updatePointer);
+    };
+  }, [invalidate]);
 
   useFrame((state, delta) => {
     if (drift.current) {
@@ -133,6 +142,7 @@ export default function Portfolio3DScene() {
         <Canvas
           camera={{ position: [0, 0, 11], fov: 50, near: 0.5, far: 40 }}
           dpr={[1, 1.25]}
+          frameloop="demand"
           gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
           fallback={null}
         >

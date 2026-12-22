@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
+import BackgroundOrbs from '@/components/BackgroundOrbs';
 
 const Auth = () => {
   const [email, setEmail] = useState('');
@@ -72,8 +73,9 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <div className="w-full max-w-md">
+    <div className="relative isolate min-h-screen flex items-center justify-center bg-background p-4">
+      <BackgroundOrbs />
+      <div className="relative z-10 w-full max-w-md">
         <div className="glass rounded-2xl p-8 space-y-6">
           <div className="text-center space-y-2">
             <h1 className="text-3xl font-bold text-foreground">

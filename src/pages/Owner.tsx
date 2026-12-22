@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { format, subDays, startOfDay, endOfDay, startOfWeek, startOfMonth } from 'date-fns';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Textarea } from '@/components/ui/textarea';
+import BackgroundOrbs from '@/components/BackgroundOrbs';
 
 interface ContactMessage {
   id: string;
@@ -724,8 +725,9 @@ const Owner = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background p-6">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <div className="relative isolate min-h-screen bg-background p-6">
+      <BackgroundOrbs />
+      <div className="relative z-10 max-w-7xl mx-auto space-y-6">
         {/* Header Section */}
         <div className="glass rounded-2xl p-8">
           <div className="flex items-center justify-between">
