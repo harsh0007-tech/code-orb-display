@@ -10,6 +10,7 @@ import { format, subDays, startOfDay, endOfDay, startOfWeek, startOfMonth } from
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Textarea } from '@/components/ui/textarea';
 import BackgroundOrbs from '@/components/BackgroundOrbs';
+import { resolveChatMediaUrl } from '@/lib/chatMedia';
 
 interface ContactMessage {
   id: string;
@@ -243,7 +244,11 @@ const Owner = () => {
         }
       }
 
-      const messagesWithEmails = (messagesData || []).map(msg => ({
+      const messagesWithMedia = await Promise.all((messagesData || []).map(async msg => ({
+        ...msg,
+        media_url: msg.media_url ? await resolveChatMediaUrl(msg.media_url) : null,
+      })));
+      const messagesWithEmails = messagesWithMedia.map(msg => ({
         ...msg,
         user_email: emailMap.get(msg.user_id) || 'Unknown'
       }));

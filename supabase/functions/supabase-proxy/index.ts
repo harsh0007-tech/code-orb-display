@@ -11,19 +11,17 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // JSONP endpoint for GET requests - bypasses fetch/XHR interception
   if (req.method === "GET") {
     try {
       const url = new URL(req.url);
       const callback = url.searchParams.get("callback") || "__dataCallback";
-      const table = url.searchParams.get("table") || "projects";
 
       const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-      const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+      const supabaseKey = Deno.env.get("SUPABASE_ANON_KEY")!;
       const supabase = createClient(supabaseUrl, supabaseKey);
 
       const { data, error } = await supabase
-        .from(table)
+        .from("projects")
         .select("*")
         .order("created_at", { ascending: false });
 
@@ -48,29 +46,25 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { table, select, order, method, body, filters } = await req.json();
+      const request = await req.json();
+      if (request?.method !== "SELECT" || request?.table !== "projects") {
+        return new Response(JSON.stringify({ error: "Unsupported request" }), {
+          status: 405,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+      const supabaseKey = Deno.env.get("SUPABASE_ANON_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    if (method === "SELECT") {
-      let query = supabase.from(table).select(select || "*");
-      
-      if (order) {
-        query = query.order(order.column, { ascending: order.ascending ?? false });
-      }
-
-      if (filters) {
-        for (const filter of filters) {
-          query = query.filter(filter.column, filter.operator, filter.value);
-        }
-      }
-
-      const { data, error } = await query;
+      const { data, error } = await supabase
+        .from("projects")
+        .select("*")
+        .order("created_at", { ascending: false });
 
       if (error) {
-        return new Response(JSON.stringify({ error: error.message }), {
+        return new Response(JSON.stringify({ error: "Unable to load public projects" }), {
           status: 400,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
@@ -79,31 +73,9 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify(data), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
-    }
-
-    if (method === "INSERT") {
-      const { data, error } = await supabase.from(table).insert(body).select();
-      
-      if (error) {
-        return new Response(JSON.stringify({ error: error.message }), {
-          status: 400,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-
-      return new Response(JSON.stringify(data), {
-        status: 201,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    return new Response(JSON.stringify({ error: "Unsupported method" }), {
-      status: 400,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
   } catch (error) {
-    console.error("Proxy error:", error);
-    return new Response(JSON.stringify({ error: error.message }), {
+    console.error("Public projects request failed");
+    return new Response(JSON.stringify({ error: "Unable to process request" }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

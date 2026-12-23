@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "./useAuth";
 import { useToast } from "@/components/ui/use-toast";
+import { resolveChatMediaUrl } from "@/lib/chatMedia";
 
 export interface ChatMessage {
   id: string;
@@ -33,7 +34,13 @@ export const useChatMessages = () => {
         console.error("Error fetching messages:", error);
         toast({ title: "Error loading messages", variant: "destructive" });
       } else {
-        setMessages(data as ChatMessage[]);
+        const messagesWithMedia = await Promise.all(
+          (data as ChatMessage[]).map(async (message) => ({
+            ...message,
+            media_url: message.media_url ? await resolveChatMediaUrl(message.media_url) : null,
+          }))
+        );
+        setMessages(messagesWithMedia);
       }
       setLoading(false);
     };
@@ -52,7 +59,11 @@ export const useChatMessages = () => {
           filter: `user_id=eq.${user.id}`,
         },
         (payload) => {
-          setMessages((prev) => [...prev, payload.new as ChatMessage]);
+          const message = payload.new as ChatMessage;
+          void (async () => {
+            const mediaUrl = message.media_url ? await resolveChatMediaUrl(message.media_url) : null;
+            setMessages((prev) => [...prev, { ...message, media_url: mediaUrl }]);
+          })();
         }
       )
       .on(
@@ -119,8 +130,7 @@ export const useChatMessages = () => {
       return null;
     }
 
-    const { data } = supabase.storage.from("chat-media").getPublicUrl(fileName);
-    return data.publicUrl;
+    return fileName;
   };
 
   return { messages, loading, sendMessage, deleteMessage, uploadMedia };
