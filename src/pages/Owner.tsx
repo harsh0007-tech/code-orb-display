@@ -690,7 +690,8 @@ const Owner = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
+      <div className="relative isolate min-h-screen flex items-center justify-center bg-background">
+        <BackgroundOrbs />
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
           <p className="mt-4 text-muted-foreground">Loading...</p>
@@ -701,8 +702,9 @@ const Owner = () => {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background p-4">
-        <div className="glass rounded-2xl p-8 max-w-md w-full text-center space-y-4">
+      <div className="relative isolate min-h-screen flex items-center justify-center bg-background p-4">
+        <BackgroundOrbs />
+        <div className="relative z-10 glass rounded-2xl p-8 max-w-md w-full text-center space-y-4">
           <div className="w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center mx-auto">
             <Shield className="w-8 h-8 text-destructive" />
           </div>

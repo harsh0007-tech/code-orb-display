@@ -29,11 +29,13 @@ function Crystal({
   size,
   color,
   speed,
+  opacity = 0.18,
 }: {
   position: [number, number, number];
   size: number;
   color: string;
   speed: number;
+  opacity?: number;
 }) {
   const crystal = useRef<Group>(null);
 
@@ -47,11 +49,11 @@ function Crystal({
     <group ref={crystal} position={position}>
       <mesh>
         <icosahedronGeometry args={[size, 0]} />
-        <meshBasicMaterial color={color} wireframe transparent opacity={0.28} />
+        <meshBasicMaterial color={color} wireframe transparent opacity={opacity} depthWrite={false} />
       </mesh>
       <mesh rotation={[0.35, 0.55, 0]} scale={0.52}>
         <octahedronGeometry args={[size, 0]} />
-        <meshBasicMaterial color={color} wireframe transparent opacity={0.18} />
+        <meshBasicMaterial color={color} wireframe transparent opacity={opacity * 0.68} depthWrite={false} />
       </mesh>
     </group>
   );
@@ -63,9 +65,11 @@ function SceneContents() {
   const positions = useMemo(makeParticlePositions, []);
   const pointer = useRef({ x: 0, y: 0 });
   const { viewport, invalidate } = useThree();
-  const size = Math.min(viewport.width, viewport.height);
-  const sideOffset = viewport.width * 0.34;
-  const verticalOffset = viewport.height * 0.3;
+  const isCompact = viewport.width < 7;
+  const desktopSize = Math.min(viewport.width, viewport.height);
+  const size = isCompact ? Math.min(viewport.width, viewport.height) * 0.2 : desktopSize;
+  const sideOffset = isCompact ? viewport.width * 0.46 : viewport.width * 0.4;
+  const verticalOffset = isCompact ? viewport.height * 0.31 : viewport.height * 0.32;
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -102,9 +106,29 @@ function SceneContents() {
   return (
     <>
       <group ref={drift}>
-        <Crystal position={[-sideOffset, verticalOffset, -2]} size={size * 0.11} color="#00d4ff" speed={0.1} />
-        <Crystal position={[sideOffset, -verticalOffset, -3]} size={size * 0.09} color="#ba5aed" speed={-0.08} />
-        <Crystal position={[sideOffset * 0.42, verticalOffset * 1.35, -4]} size={size * 0.065} color="#65e9ff" speed={0.12} />
+        <Crystal
+          position={[-sideOffset, verticalOffset, -2]}
+          size={size * 0.11}
+          color="#00d4ff"
+          speed={0.1}
+          opacity={isCompact ? 0.08 : 0.16}
+        />
+        <Crystal
+          position={[sideOffset, -verticalOffset, -3]}
+          size={size * 0.09}
+          color="#ba5aed"
+          speed={-0.08}
+          opacity={isCompact ? 0.07 : 0.14}
+        />
+        {!isCompact && (
+          <Crystal
+            position={[sideOffset * 0.42, verticalOffset * 1.35, -4]}
+            size={size * 0.065}
+            color="#65e9ff"
+            speed={0.12}
+            opacity={0.11}
+          />
+        )}
       </group>
       <points ref={particles}>
         <bufferGeometry>
